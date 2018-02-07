@@ -120,7 +120,6 @@ Convert your entity using one of the next possibilities:
 * @return converted object
 */
 fun <IN : Any, OUT : Any> convert(input: IN, token: Any?, outClass: Class<OUT>): OUT
-
 fun <IN : Any, OUT : Any> convert(input: IN, outClass: Class<OUT>): OUT = convert(input, Unit, outClass)
 
 //usage:
@@ -142,7 +141,6 @@ val userDb2: UserDb = converter.convert(userImpl, token = null)
 ```kotlin
 //method signature:
 fun <IN : Any, OUT : Any> convertCollection(collection: Iterable<IN>, token: Any?, outClass: Class<OUT>): List<OUT>
-
 fun <IN : Any, OUT : Any> convertCollection(collection: Iterable<IN>, outClass: Class<OUT>): List<OUT> = convertCollection(collection, Unit, outClass)
 
 //usage
