@@ -1,6 +1,6 @@
 You can perform permissions management inside your presenter.
 
-Here is the sample of using *onActivityResult* listener and requesting permissions for gallery:
+Here is the sample of using _onActivityResult_ listener and requesting permissions for gallery:
 
 # 4.1 Create *View*-*Presenter* contract:
 ```kotlin
