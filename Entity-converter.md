@@ -86,6 +86,18 @@ inline fun <reified IN : Any, reified OUT : Any> ConvertersContext.registerConve
 
 //sample:
 context.registerConverter { input: User -> UserDb(input) }
+```
 
+## 2.3 Registering using *ConvertersContextRegistrationCallback*
+If you want to delegate converter's registration to the some class, just implement [ConvertersContextRegistrationCallback](https://github.com/i-petro/AndroidKotlinCore/blob/master/entityconverter/src/main/java/com/androidkotlincore/entityconverter/ConvertersContextRegistrationCallback.kt)
+
+```kotlin
+class RegistrationCallback : ConvertersContextRegistrationCallback{
+    override fun register(convertersContext: ConvertersContext) {
+        convertersContext.registerConverter(User::class.java, UserDb::class.java, ::toDb)
+    }
+
+    private fun toDb(input: User, token: Any?, converter: ConvertersContext) = UserDb(input)
+}
 ```
 
