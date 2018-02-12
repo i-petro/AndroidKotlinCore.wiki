@@ -1,1 +1,61 @@
-Saving and Restoring View state
+# 6.1 How to?
+
+To save and restore _View_ state, you must provide _applier_ function, which will be invoked after each _View_ re-creation. 
+
+_Presenter_ have 2 _saveViewState()_ methods:
+
+```kotlin
+/**
+     * Invokes "applier" function on View immediately when View will be appear and
+     * every time when View will be recreated.
+     * @param data - data to be transferred to View
+     * @param applier - function, which will be applied with data on View.
+     * Note! Do not use other parameters except "data"!
+     * Note! In the applier function you must call ONLY View's functions
+     * Note! Use different "saveViewState" invocations for each operation.
+     * Note! This function must be invoked in the presenter, not in the "postToView{}"!
+     * Example:
+     * saveViewState("hello!") { message = it }
+     */
+fun <TData : Any?> saveViewState(
+            data: TData,
+            applier: TView.(data: TData) -> Unit): TData
+```
+```kotlin
+/**
+     * Invokes "applier" function on View immediately when View will be appear and
+     * every time when View will be recreated.
+     * @param id - unique operation identifier. Always will be saved only LAST operation with the same id!
+     *             After restoring View state, all operations will be invoked with "id" order.
+     * @param tag - any String, which will be printed to logs
+     * @param data - data to be transferred to View
+     * @param applier - function, which will be applied with data on View.
+     * Note! Use different id's for different operations.
+     *       Use same id's for when you want to save ONLY LAST operation.
+     * Note! Do not use other parameters except "data"!
+     * Note! In the applier function you must call ONLY View's functions
+     * Note! Use different "saveViewState" invocations for each operation.
+     * Note! This function must be invoked in the presenter, not in the "postToView{}"!
+     * Example:
+     * saveViewState(3, "tag3", "msg3") { showMessage(it) }
+     * saveViewState(2, "tag2", "msg2") { showMessage(it) }
+     * saveViewState(3, "tag3*", "msg3*") { showMessage(it) }
+     * saveViewState(1, "tag1", "msg1") { showMessage(it) }
+     * Result after invoke:
+     * "msg3"
+     * "msg2"
+     * "msg3*"
+     * "msg1"
+     * Result after restoring view state:
+     * "msg1"
+     * "msg2"
+     * "msg3*"
+     */
+fun <TData : Any?> saveViewState(
+            id: Long,
+            tag: String,
+            data: TData,
+            applier: TView.(data: TData) -> Unit): TData
+```
+
+# 6.2 When state will be restored?
