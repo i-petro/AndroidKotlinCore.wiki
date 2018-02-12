@@ -2,7 +2,7 @@ You can perform permissions management inside your presenter.
 
 Here is the sample of using _onActivityResult_ listener and requesting permissions for gallery:
 
-# 4.1 Create *View*-*Presenter* contract:
+# 4.1 Create _View_-_Presenter_ contract:
 ```kotlin
 interface SampleView : MVPView<SampleView, SamplePresenter> {
     fun showMessage(message: String)
@@ -15,7 +15,7 @@ interface SamplePresenter : MVPPresenter<SamplePresenter, SampleView> {
 }
 ```
 
-# 4.2 Create *View*'s implementation
+# 4.2 Create _View_'s implementation
 ```kotlin
 class SampleFragment : BaseMVPFragment<SampleView, SamplePresenter>(), SampleView {
     override val layoutId: Int = R.layout.fragment_sample
@@ -32,7 +32,7 @@ class SampleFragment : BaseMVPFragment<SampleView, SamplePresenter>(), SampleVie
 }
 ```
 
-# 4.3 Create *Presenter*'s implementation
+# 4.3 Create _Presenter_'s implementation
 ```kotlin
 class SamplePresenterImpl : BaseMVPPresenterImpl<SamplePresenter, SampleView>(), SamplePresenter {
 
